@@ -193,7 +193,7 @@ def autocerto_estoque():
 class Supa:
     def __init__(self):
         if not SB_URL or not SB_KEY:
-            raise RuntimeError("Faltam os secrets SUPABASE_URL e SUPABASE_SERVICE_KEY")
+            raise RuntimeError("Falta o secret SUPABASE_SERVICE_KEY (ou a variável SUPABASE_URL no workflow)")
         self.s = requests.Session()
         self.s.headers.update({"apikey": SB_KEY, "Content-Type": "application/json"})
         if SB_KEY.count(".") == 2:  # chave antiga em formato JWT

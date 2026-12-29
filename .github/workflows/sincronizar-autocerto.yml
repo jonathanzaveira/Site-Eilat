@@ -25,7 +25,7 @@ jobs:
     steps:
       - name: Conferir secrets
         if: env.TEM_SECRETS != 'sim'
-        run: echo "::notice::Falta cadastrar algum destes secrets: AUTOCERTO_USERNAME, AUTOCERTO_PASSWORD, SUPABASE_SERVICE_KEY. Sincronização pulada."
+        run: echo "::notice::Falta cadastrar um dos secrets AUTOCERTO_USERNAME, AUTOCERTO_PASSWORD ou SUPABASE_SERVICE_KEY. Sincronização pulada."
 
       - uses: actions/checkout@v4
 
