@@ -43,13 +43,12 @@ Nunca cole a chave **secret** ou **service_role** nesse arquivo.
 O robô roda no próprio GitHub, a cada 30 minutos, e copia o estoque da AutoCerto para o site.
 
 1. No Supabase, em **Project Settings** > **API Keys**, copie a **Secret key** (começa com `sb_secret_`). Se só aparecer a chave antiga, use a **service_role**. Essa chave dá acesso total ao banco: ela vai só no GitHub, como secret, e nunca em arquivo do site.
-2. No GitHub, abra o repositório **Site-Eilat** > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** e crie estes 4, um de cada vez:
+2. No GitHub, abra o repositório **Site-Eilat** > **Settings** > **Secrets and variables** > **Actions** > **New repository secret** e crie estes 3, um de cada vez:
 
 | Name | Secret |
 |---|---|
 | `AUTOCERTO_USERNAME` | usuário da API AutoCerto (o mesmo do Swagger) |
 | `AUTOCERTO_PASSWORD` | senha da API AutoCerto |
-| `SUPABASE_URL` | a Project URL do passo 4 |
 | `SUPABASE_SERVICE_KEY` | a Secret key deste passo |
 
 3. Vá na aba **Actions**. Se aparecer um aviso pedindo para habilitar os workflows, clique em habilitar.

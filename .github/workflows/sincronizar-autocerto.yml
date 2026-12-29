@@ -21,11 +21,11 @@ jobs:
     timeout-minutes: 10
     env:
       # enquanto os secrets não forem cadastrados, o job só avisa e termina sem erro
-      TEM_SECRETS: ${{ secrets.AUTOCERTO_USERNAME != '' && secrets.SUPABASE_SERVICE_KEY != '' && 'sim' || 'nao' }}
+      TEM_SECRETS: ${{ secrets.AUTOCERTO_USERNAME != '' && secrets.AUTOCERTO_PASSWORD != '' && secrets.SUPABASE_SERVICE_KEY != '' && 'sim' || 'nao' }}
     steps:
       - name: Conferir secrets
         if: env.TEM_SECRETS != 'sim'
-        run: echo "::notice::Secrets da AutoCerto/Supabase ainda não cadastrados. Sincronização pulada."
+        run: echo "::notice::Falta cadastrar algum destes secrets: AUTOCERTO_USERNAME, AUTOCERTO_PASSWORD, SUPABASE_SERVICE_KEY. Sincronização pulada."
 
       - uses: actions/checkout@v4
 
@@ -41,7 +41,7 @@ jobs:
         env:
           AUTOCERTO_USERNAME: ${{ secrets.AUTOCERTO_USERNAME }}
           AUTOCERTO_PASSWORD: ${{ secrets.AUTOCERTO_PASSWORD }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_URL: https://axbbautxfrhjiwncekde.supabase.co   # endereço público, o mesmo de assets/js/supabase-config.js
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python sync/autocerto_sync.py
 
