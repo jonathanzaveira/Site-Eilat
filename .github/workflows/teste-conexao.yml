@@ -1,0 +1,32 @@
+name: Teste de conexao AutoCerto
+on:
+  push:
+    branches: [claude/teste-conexao-autocerto]
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.5
+      - name: Firewall libera o servidor do GitHub
+        run: |
+          python - <<'P'
+          import sys
+          sys.path.insert(0, "sync")
+          import requests
+          from autocerto_sync import AC_URL, BROWSER_HEADERS
+          ok = True
+          for m, p in (("GET", "/api/Health/Check"), ("POST", "/oauth/token")):
+              kw = {"data": {"grant_type": "password"}} if m == "POST" else {}
+              r = requests.request(m, AC_URL + p, headers=BROWSER_HEADERS, timeout=30, **kw)
+              bloqueado = "Access Denied" in r.text or "edgesuite" in r.text
+              print(f"::notice::{m} {p} HTTP {r.status_code} bloqueado={bloqueado} {r.text[:120]!r}")
+              ok = ok and not bloqueado
+          sys.exit(0 if ok else 1)
+          P
